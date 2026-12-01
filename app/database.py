@@ -1,11 +1,22 @@
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base
+#from sqlalchemy import create_engine, URL, text
+from sqlalchemy.orm import sessionmaker, DeclarativeBase
+from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
+
+from collections.abc import AsyncIterator
+
+from app.config import settings
 
 
-DATABASE_URL = "sqllite:///./finance.db"
+engine = create_async_engine(
+    url=settings.DATABASE_URL_asyncpg,
+    echo=False,
+    #pool_size=5,
+    #max_overflow=10
+)
 
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
+#async with SessionLocal() as session:
 
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
-Base = declarative_base()
+class Base(DeclarativeBase):
+    pass

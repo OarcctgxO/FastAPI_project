@@ -8,10 +8,10 @@ router = APIRouter()
 
 
 @router.post("/operations/income")
-def add_income(operation: OperationRequest):
-    return operations_service.add_income(operation)
+async def add_income(operation: OperationRequest):
+    return await operations_service.add_income(operation)
 
 
 @router.post("/operations/expense")
-def add_expense(operation: OperationRequest):
-    return operations_service.add_expense(operation)
+async def add_expense(operation: OperationRequest):
+    return await operations_service.add_expense(operation)
