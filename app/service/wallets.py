@@ -10,28 +10,28 @@ async def get_wallet(wallet_name: str | None = None):
         balance = await wallets_repository.get_all_money()
         return {"total_balance": balance}
     
-    if not await wallets_repository.is_wallet_exist(wallet_name):
+    balance = await wallets_repository.get_wallet_balance_by_name(wallet_name)
+    if balance is None:
         raise HTTPException(
             status_code=404,
             detail=f"Wallet '{wallet_name}' not found"
         )
-    
-    balance = await wallets_repository.get_wallet_balance_by_name(wallet_name)
-    return {"wallet": wallet_name, "balance": balance}
+    else:
+        return {"wallet": wallet_name, "balance": balance}
 
 
 async def create_wallet(wallet: CreateWalletRequest):
     
-    if await wallets_repository.is_wallet_exist(wallet.name):
+    new_balance = await wallets_repository.create_wallet(wallet.name, wallet.initial_balance)
+
+    if new_balance is None:
         raise HTTPException(
             status_code=400,
             detail=f"Wallet '{wallet.name}' already exists"
         )
-    
-    new_balance = await wallets_repository.create_wallet(wallet.name, wallet.initial_balance)
-    
-    return {
-        "message": f"Wallet '{wallet.name}' created",
-        "wallet": wallet.name,
-        "balance": new_balance
-    }
+    else:
+        return {
+            "message": f"Wallet '{wallet.name}' created",
+            "wallet": wallet.name,
+            "balance": new_balance
+        }

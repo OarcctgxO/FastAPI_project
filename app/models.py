@@ -11,7 +11,7 @@ class Wallet(Base):
     __tablename__ = "wallet"
     
     id: Mapped[int] = mapped_column(primary_key=True)
-    name: Mapped[str]
+    name: Mapped[str] = mapped_column(unique=True)
     balance: Mapped[Decimal] = mapped_column(Numeric(18, 2))
 
 
@@ -20,7 +20,7 @@ class CommonHistory(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     operation_type: Mapped[str]
-    wallet_name: Mapped[str]
+    wallet_name: Mapped[str] = mapped_column(unique=True)
     balance_change: Mapped[Decimal] = mapped_column(Numeric(18, 2))
     description: Mapped[str | None]
     created_at: Mapped[datetime] = mapped_column(

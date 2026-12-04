@@ -48,3 +48,27 @@ class CreateWalletRequest(BaseModel):
             raise ValueError("Initial balance cannot be negative")
         
         return v
+
+
+class TransferRequest(BaseModel):
+    initial_wallet: str = Field(..., max_length=127)
+    destination_wallet: str = Field(..., max_length=127)
+    transfer_amount: Decimal
+
+    @field_validator('initial_wallet', 'destination_wallet')
+    def name_not_empty(cls, v: str) -> str:
+        
+        v = v.strip()
+        
+        if not v:
+            raise ValueError("Wallet name cannot be empty")
+        
+        return v
+    
+    @field_validator('transfer_amount')
+    def is_transfer_positive(cls, v: Decimal) -> Decimal:
+        
+        if v <= 0:
+            raise ValueError("Transfer balance must be positive value")
+        
+        return v
