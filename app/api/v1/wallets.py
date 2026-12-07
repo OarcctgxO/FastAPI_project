@@ -15,3 +15,8 @@ async def get_balance(wallet_name: str | None = None):
 @router.post("/wallets")
 async def create_wallet(wallet: CreateWalletRequest):
     return await wallets_service.create_wallet(wallet)
+
+
+@router.delete("/wallets/{wallet}")
+async def delete_empty_wallet(wallet_name: str):
+    await wallets_service.delete_empty_wallet(wallet_name)

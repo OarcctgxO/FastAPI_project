@@ -1,6 +1,6 @@
 from fastapi import HTTPException
 
-from app.schemas import OperationRequest
+from app.schemas import OperationRequest, TransferRequest
 from app.repository import wallets as wallets_repository
 
 
@@ -47,3 +47,7 @@ async def add_expense(operation: OperationRequest):
             "description": operation.description,
             "new_balance": result["new_balance"]
         }
+
+
+async def add_transfer(transfer: TransferRequest):
+    pass

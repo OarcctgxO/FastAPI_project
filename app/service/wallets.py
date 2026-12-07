@@ -1,5 +1,7 @@
 from fastapi import HTTPException
 
+from decimal import Decimal
+
 from app.schemas import CreateWalletRequest
 from app.repository import wallets as wallets_repository
 
@@ -34,4 +36,26 @@ async def create_wallet(wallet: CreateWalletRequest):
             "message": f"Wallet '{wallet.name}' created",
             "wallet": wallet.name,
             "balance": new_balance
+        }
+
+
+async def delete_empty_wallet(wallet_name: str):
+
+    balance = await wallets_repository.delete_empty_wallet(wallet_name)
+
+    if balance is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Wallet '{wallet_name}' not found"
+        )
+    elif balance != Decimal(0):
+        raise HTTPException(
+            status_code=400,
+            detail=f"Wallet '{wallet_name}' is not empty: balance = {balance}"
+        )
+    else:
+        return {
+            "message": f"Wallet '{wallet_name}' deleted",
+            "wallet": wallet_name,
+            "balance": balance
         }

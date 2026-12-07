@@ -19,4 +19,4 @@ async def add_expense(operation: OperationRequest):
 
 @router.post("/operations/transfer")
 async def add_transfer(operation: TransferRequest):
-    pass
+    return await operations_service.add_transfer(operation)
