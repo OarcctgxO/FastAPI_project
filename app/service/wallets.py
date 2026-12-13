@@ -2,7 +2,7 @@ from fastapi import HTTPException
 
 from decimal import Decimal
 
-from app.schemas import CreateWalletRequest
+from app.schemas import CreateWalletRequest, WalletResponse
 from app.repository import wallets as wallets_repository
 
 
@@ -20,6 +20,15 @@ async def get_wallet(wallet_name: str | None = None):
         )
     else:
         return {"wallet": wallet_name, "balance": balance}
+
+
+async def get_all_wallets():
+
+    wallets = await wallets_repository.get_all_wallets()
+    return [
+        WalletResponse(name=name, balance=balance)
+        for name, balance in wallets
+    ]
 
 
 async def create_wallet(wallet: CreateWalletRequest):

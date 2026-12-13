@@ -72,3 +72,8 @@ class TransferRequest(BaseModel):
             raise ValueError("Transfer balance must be positive value")
         
         return v
+
+
+class WalletResponse(BaseModel):
+    name: str
+    balance: Decimal

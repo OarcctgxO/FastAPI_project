@@ -38,6 +38,14 @@ async def get_wallet_balance_by_name(wallet_name: str) -> Decimal | None:
         return result.scalar_one_or_none()
 
 
+async def get_all_wallets() -> list[tuple[str, Decimal]]:
+
+    query = select(Wallet.name, Wallet.balance)
+    async with SessionLocal() as session:
+        result = await session.execute(query)
+        return [(name, balance) for name, balance in result.all()]
+
+
 async def add_expense(wallet_name: str, amount: Decimal) -> RowMapping | None:
 
     wallet = (
