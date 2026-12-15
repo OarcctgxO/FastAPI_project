@@ -4,8 +4,8 @@ from contextlib import asynccontextmanager
 
 from app.api.v1.wallets import router as wallet_router
 from app.api.v1.operations import router as operations_router
-import app.models  # Регистрирует Wallet и CommonHistory в Base.metadata
 from app.database import Base, engine
+import app.models  # Регистрирует Wallet и CommonHistory в Base.metadata
 
 
 @asynccontextmanager

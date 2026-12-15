@@ -3,19 +3,9 @@ from pydantic import BaseModel, Field, field_validator
 from decimal import Decimal
 
 
-class OperationRequest(BaseModel):
+class DeleteWalletRequest(BaseModel):
     wallet_name: str = Field(..., max_length=127)
-    amount: Decimal
-    description: str | None = Field(None, max_length=255)
-    
-    @field_validator('amount')
-    def amount_must_be_positive(cls, v: Decimal) -> Decimal:
-        
-        if v <= 0:
-            raise ValueError("Amount must be positive")
-        
-        return v
-    
+
     @field_validator('wallet_name')
     def wallet_name_not_empty(cls, v: str) -> str:
         
@@ -27,19 +17,21 @@ class OperationRequest(BaseModel):
         return v
 
 
-class CreateWalletRequest(BaseModel):
-    name: str = Field(..., max_length=127)
-    initial_balance: Decimal = Decimal(0)
+class OperationRequest(DeleteWalletRequest):
+    amount: Decimal
+    description: str | None = Field(None, max_length=255)
     
-    @field_validator('name')
-    def name_not_empty(cls, v: str) -> str:
+    @field_validator('amount')
+    def amount_must_be_positive(cls, v: Decimal) -> Decimal:
         
-        v = v.strip()
-        
-        if not v:
-            raise ValueError("Wallet name cannot be empty")
+        if v <= 0:
+            raise ValueError("Amount must be positive")
         
         return v
+
+
+class CreateWalletRequest(DeleteWalletRequest):
+    initial_balance: Decimal = Decimal(0)
     
     @field_validator('initial_balance')
     def balance_not_negative(cls, v: Decimal) -> Decimal:
@@ -54,6 +46,7 @@ class TransferRequest(BaseModel):
     initial_wallet: str = Field(..., max_length=127)
     destination_wallet: str = Field(..., max_length=127)
     transfer_amount: Decimal
+    description: str | None = Field(None, max_length=255)
 
     @field_validator('initial_wallet', 'destination_wallet')
     def name_not_empty(cls, v: str) -> str:

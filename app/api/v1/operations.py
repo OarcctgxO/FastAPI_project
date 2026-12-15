@@ -1,22 +1,24 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from sqlalchemy.ext.asyncio.session import AsyncSession
 
 from app.schemas import OperationRequest, TransferRequest
 from app.service import operations as operations_service
+from app.dependencies import get_db
 
 
 router = APIRouter()
 
 
 @router.post("/operations/income")
-async def add_income(operation: OperationRequest):
-    return await operations_service.add_income(operation)
+async def add_income(operation: OperationRequest, db: AsyncSession = Depends(get_db)):
+    return await operations_service.add_income(db, operation)
 
 
 @router.post("/operations/expense")
-async def add_expense(operation: OperationRequest):
-    return await operations_service.add_expense(operation)
+async def add_expense(operation: OperationRequest, db: AsyncSession = Depends(get_db)):
+    return await operations_service.add_expense(db, operation)
 
 
 @router.post("/operations/transfer")
-async def add_transfer(operation: TransferRequest):
-    return await operations_service.add_transfer(operation)
+async def add_transfer(operation: TransferRequest, db: AsyncSession = Depends(get_db)):
+    return await operations_service.add_transfer(db, operation)
