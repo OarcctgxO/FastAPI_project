@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio.session import AsyncSession
 
 from decimal import Decimal
 
-from app.schemas import CreateWalletRequest, WalletResponse
+from app.schemas import CreateWalletRequest, WalletResponse, WalletName
 from app.repository import wallets as wallets_repository
 
 
@@ -49,7 +49,7 @@ async def create_wallet(db: AsyncSession, wallet: CreateWalletRequest):
         }
 
 
-async def delete_empty_wallet(db: AsyncSession, wallet_name: str):
+async def delete_empty_wallet(db: AsyncSession, wallet_name: WalletName):
 
     balance = await wallets_repository.delete_empty_wallet(db, wallet_name)
 

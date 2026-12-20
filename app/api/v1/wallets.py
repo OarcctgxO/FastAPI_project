@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio.session import AsyncSession
 
-from app.schemas import CreateWalletRequest
+from app.schemas import CreateWalletRequest, WalletName
 from app.service import wallets as wallets_service
 from app.dependencies import get_db
 
@@ -10,7 +10,7 @@ router = APIRouter()
 
 
 @router.get("/balance")
-async def get_balance(wallet_name: str | None = None, db: AsyncSession = Depends(get_db)):
+async def get_balance(wallet_name: WalletName | None = None, db: AsyncSession = Depends(get_db)):
     return await wallets_service.get_wallet(db, wallet_name)
 
 
@@ -24,6 +24,6 @@ async def create_wallet(wallet: CreateWalletRequest, db: AsyncSession = Depends(
     return await wallets_service.create_wallet(db, wallet)
 
 
-@router.delete("/wallets/{wallet}")
-async def delete_empty_wallet(wallet_name: str, db: AsyncSession = Depends(get_db)):
-    await wallets_service.delete_empty_wallet(db, wallet_name)
+@router.delete("/wallets/{wallet_name}")
+async def delete_empty_wallet(wallet_name: WalletName, db: AsyncSession = Depends(get_db)):
+    return await wallets_service.delete_empty_wallet(db, wallet_name)

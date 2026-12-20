@@ -82,8 +82,8 @@ async def add_transfer(db: AsyncSession, tr: TransferRequest):
             "new_balance": b1
         },
         "destination_wallet": {
-            "wallet": tr.initial_wallet,
-            "new_balance": b1
+            "wallet": tr.destination_wallet,
+            "new_balance": b2
         },
         "description": tr.description,
     }

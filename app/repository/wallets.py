@@ -70,10 +70,7 @@ async def add_expense(db: AsyncSession, wallet_name: str, amount: Decimal) -> Ro
     return result
 
 
-async def transfer(
-    db: AsyncSession,
-    initial_wallet: str, destination_wallet: str, transfer_amount: Decimal
-) -> tuple[bool, Decimal | None, Decimal | None]:
+async def transfer(db: AsyncSession, initial_wallet: str, destination_wallet: str, transfer_amount: Decimal) -> tuple[bool, Decimal | None, Decimal | None]:
 
     recipient = aliased(Wallet)
     recipient_exists = (

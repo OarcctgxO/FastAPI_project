@@ -1,23 +1,17 @@
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, StringConstraints
 
 from decimal import Decimal
+from typing import Annotated
 
 
-class DeleteWalletRequest(BaseModel):
-    wallet_name: str = Field(..., max_length=127)
-
-    @field_validator('wallet_name')
-    def wallet_name_not_empty(cls, v: str) -> str:
-        
-        v = v.strip()
-        
-        if not v:
-            raise ValueError("Wallet name cannot be empty")
-        
-        return v
+WalletName = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=127),
+]
 
 
-class OperationRequest(DeleteWalletRequest):
+class OperationRequest(BaseModel):
+    wallet_name: WalletName
     amount: Decimal
     description: str | None = Field(None, max_length=255)
     
@@ -30,7 +24,8 @@ class OperationRequest(DeleteWalletRequest):
         return v
 
 
-class CreateWalletRequest(DeleteWalletRequest):
+class CreateWalletRequest(BaseModel):
+    wallet_name: WalletName
     initial_balance: Decimal = Decimal(0)
     
     @field_validator('initial_balance')
@@ -43,20 +38,10 @@ class CreateWalletRequest(DeleteWalletRequest):
 
 
 class TransferRequest(BaseModel):
-    initial_wallet: str = Field(..., max_length=127)
-    destination_wallet: str = Field(..., max_length=127)
+    initial_wallet: WalletName
+    destination_wallet: WalletName
     transfer_amount: Decimal
     description: str | None = Field(None, max_length=255)
-
-    @field_validator('initial_wallet', 'destination_wallet')
-    def name_not_empty(cls, v: str) -> str:
-        
-        v = v.strip()
-        
-        if not v:
-            raise ValueError("Wallet name cannot be empty")
-        
-        return v
     
     @field_validator('transfer_amount')
     def is_transfer_positive(cls, v: Decimal) -> Decimal:
