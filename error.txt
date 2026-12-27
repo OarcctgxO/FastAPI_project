@@ -1,0 +1,4 @@
+IntegrityError('(sqlalchemy.dialects.postgresql.asyncpg.UniqueViolationError) повторяющееся значение ключа нарушает ограничение уникальности "user_login_key"')(sqlalchemy.dialects.postgresql.asyncpg.UniqueViolationError) повторяющееся значение ключа нарушает ограничение уникальности "user_login_key"
+[SQL: INSERT INTO "user" (login) VALUES ($1::VARCHAR) RETURNING "user".id]
+[parameters: ('arc',)]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)

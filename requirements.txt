@@ -4,3 +4,4 @@ pydantic_settings==2.16.4
 SQLAlchemy[asyncio]==2.1.9
 asyncpg==0.32.0
 uvicorn==0.54.0
+pyjwt==2.15.1

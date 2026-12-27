@@ -55,3 +55,13 @@ class TransferRequest(BaseModel):
 class WalletResponse(BaseModel):
     name: str
     balance: Decimal
+
+
+UserLogin = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=127),
+]
+
+
+class UserRequest(BaseModel):
+    login: UserLogin
