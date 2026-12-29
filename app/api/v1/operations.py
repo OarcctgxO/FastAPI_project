@@ -1,12 +1,12 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio.session import AsyncSession
 
-from app.schemas import OperationRequest, TransferRequest
+from app.schemas.schemas import OperationRequest, TransferRequest
 from app.service import operations as operations_service
-from app.dependencies import get_db
+from app.dependencies import get_current_user, get_db
 
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(get_current_user)])
 
 
 @router.post("/operations/income")

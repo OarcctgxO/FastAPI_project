@@ -1,12 +1,12 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio.session import AsyncSession
 
-from app.schemas import CreateWalletRequest, WalletName
+from app.schemas.schemas import CreateWalletRequest, WalletName
 from app.service import wallets as wallets_service
-from app.dependencies import get_db
+from app.dependencies import get_current_user, get_db
 
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(get_current_user)])
 
 
 @router.get("/balance")

@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio.session import AsyncSession
 
 from decimal import Decimal
 
-from app.schemas import CreateWalletRequest, WalletResponse, WalletName
+from app.schemas.schemas import CreateWalletRequest, WalletResponse, WalletName
 from app.repository import wallets as wallets_repository
 
 
@@ -38,7 +38,7 @@ async def create_wallet(db: AsyncSession, wallet: CreateWalletRequest):
 
     if new_balance is None:
         raise HTTPException(
-            status_code=400,
+            status_code=409,
             detail=f"Wallet '{wallet.wallet_name}' already exists"
         )
     else:
@@ -60,7 +60,7 @@ async def delete_empty_wallet(db: AsyncSession, wallet_name: WalletName):
         )
     elif balance != Decimal(0):
         raise HTTPException(
-            status_code=400,
+            status_code=409,
             detail=f"Wallet '{wallet_name}' is not empty: balance = {balance}"
         )
     else:

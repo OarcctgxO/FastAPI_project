@@ -63,5 +63,27 @@ UserLogin = Annotated[
 ]
 
 
-class UserRequest(BaseModel):
+UserPassword = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=127),
+]
+
+
+class UserRegisterRequest(BaseModel):
     login: UserLogin
+    password: UserPassword
+
+
+class UserRegisterResponse(BaseModel):
+    login: UserLogin
+    user_id: int
+
+
+class UserAuthRequest(UserRegisterRequest):
+    pass
+
+
+class UserAuthResponse(BaseModel):
+    access_token: str
+    refresh_token: str
+    token_type: str = "bearer"

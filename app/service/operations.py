@@ -1,7 +1,7 @@
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio.session import AsyncSession
 
-from app.schemas import OperationRequest, TransferRequest
+from app.schemas.schemas import OperationRequest, TransferRequest
 from app.repository import wallets as wallets_repository
 
 
@@ -36,7 +36,7 @@ async def add_expense(db: AsyncSession, operation: OperationRequest):
     
     elif result["new_balance"] is None:
         raise HTTPException(
-            status_code=400,
+            status_code=409,
             detail=f"Insufficient funds. Available: {result["available"]}"
         )
     
@@ -70,7 +70,7 @@ async def add_transfer(db: AsyncSession, tr: TransferRequest):
             )
         else:
             raise HTTPException(
-                status_code=400,
+                status_code=409,
                 detail=f"Insufficient funds. Available: {b1}"
             )
 
